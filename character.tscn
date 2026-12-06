@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://4rmk0ec7sdqp"]
+
+[ext_resource type="Texture2D" uid="uid://cg7pb84vo6yoi" path="res://icon.svg" id="1_glpr6"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_glpr6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_soael"]
+size = Vector2(124, 119)
+
+[node name="Character" type="Node2D" unique_id=1441316957]
+position = Vector2(561, 130)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1275704264]
+texture = ExtResource("1_glpr6")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="Sprite2D" unique_id=1937256446]
+physics_material_override = SubResource("PhysicsMaterial_glpr6")
+gravity_scale = 4.328
+inertia = 0.06
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/RigidBody2D" unique_id=1576821960]
+position = Vector2(-1, 0.5)
+shape = SubResource("RectangleShape2D_soael")
