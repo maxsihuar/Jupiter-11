@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cb3dm87p7674v"]
+
+[ext_resource type="Script" uid="uid://4iecqd5djc32" path="res://Scripts/Act0.gd" id="1_btncc"]
+[ext_resource type="FontFile" uid="uid://c3q76bt0pvfq5" path="res://Assets/Fonts/Crimson Horror One.ttf" id="2_0h1pj"]
+[ext_resource type="AudioStream" uid="uid://c7kxmww13x7yr" path="res://Audio/Act0_audio.ogg" id="2_rehxw"]
+[ext_resource type="VideoStream" uid="uid://qlkxxwbdj8bx" path="res://Cinematics/Acto0.ogv" id="4_bo8mt"]
+
+[node name="Act 0" type="Node3D" unique_id=573911354]
+script = ExtResource("1_btncc")
+
+[node name="Gameplay" type="Node3D" parent="." unique_id=1755960750]
+
+[node name="CanvaAct0" type="CanvasLayer" parent="." unique_id=1051048221]
+
+[node name="BlackCanva" type="ColorRect" parent="CanvaAct0" unique_id=388230876]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TextCanva" type="RichTextLabel" parent="CanvaAct0" unique_id=1713638887]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("2_0h1pj")
+theme_override_font_sizes/normal_font_size = 64
+theme_override_font_sizes/bold_italics_font_size = 64
+bbcode_enabled = true
+text = "[center][shake rate=45.0 level=30 connected=0]Help! The kies are Chasing me[/shake][/center]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvaAct0" unique_id=669574468]
+stream = ExtResource("2_rehxw")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="CanvaAct0" unique_id=1111328607]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("4_bo8mt")
+expand = true

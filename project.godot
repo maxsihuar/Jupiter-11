@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Jupiter 11"
-run/main_scene="res://character.tscn"
+run/main_scene="res://Scenes/act_0.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
