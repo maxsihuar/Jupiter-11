@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://35wurvew1pye" path="res://Assets/componentes acto 1/owo.png" id="1_0dd3g"]
 [ext_resource type="Texture2D" uid="uid://b3hb3pl2xirrn" path="res://Assets/componentes acto 1/sentado.png" id="2_xuyoy"]
-[ext_resource type="Script" uid="uid://djn7jeiigo751" path="res://Scenes/respiración.gd" id="3_ok2bk"]
+[ext_resource type="Script" uid="uid://djn7jeiigo751" path="res://Scripts/respiración.gd" id="3_ok2bk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0mymv"]
 size = Vector2(22, 57)
