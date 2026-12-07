@@ -1,4 +1,4 @@
-extends SpotLight3D
+extends OmniLight3D
 
 @export var velocidad_pulso: float = 3.5
 @export var intensidad_maxima: float = 5.0

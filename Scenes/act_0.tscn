@@ -10,7 +10,10 @@
 [ext_resource type="PackedScene" uid="uid://dic8yn5l27oge" path="res://Nodes/light_red_2.tscn" id="6_i7s38"]
 [ext_resource type="PackedScene" uid="uid://dka7b0jtykmgl" path="res://Nodes/wall_corridor_2.tscn" id="6_pfk3s"]
 [ext_resource type="Script" uid="uid://csxyxuta4ih8h" path="res://Scripts/CharacterController3D.gd" id="6_r8nd6"]
+[ext_resource type="PackedScene" uid="uid://dnndo6xtcoq5b" path="res://Nodes/crate_case_2.tscn" id="7_3612y"]
 [ext_resource type="PackedScene" uid="uid://2g7hisl1lwpf" path="res://Assets/3dModels/Astroaunt.glb" id="7_i7s38"]
+[ext_resource type="PackedScene" uid="uid://oqnf08vo0tsc" path="res://Nodes/console.tscn" id="8_hoyb0"]
+[ext_resource type="PackedScene" uid="uid://w40201w20cqc" path="res://Nodes/barrel_2.tscn" id="9_lcf73"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yqf6t"]
 radius = 0.23144531
@@ -64,13 +67,10 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1, 
 [node name="wall_corridor_porthole2" parent="Gameplay/Wall" unique_id=2012847347 instance=ExtResource("4_ysnuj")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.9999804, 0.0026138425, -9.119511e-05)
 
+[node name="light_red2" parent="Gameplay/Wall" unique_id=629960909 instance=ExtResource("6_i7s38")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.018377185, 2.0144446, -1.9039999)
+
 [node name="Celiing" type="Node3D" parent="Gameplay" unique_id=1790687032]
-
-[node name="ceiling_corridor5" parent="Gameplay/Celiing" unique_id=895767626 instance=ExtResource("5_r8nd6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.1, -1.008)
-
-[node name="ceiling_corridor4" parent="Gameplay/Celiing" unique_id=1350393811 instance=ExtResource("5_r8nd6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.106, 1)
 
 [node name="ceiling_corridor3" parent="Gameplay/Celiing" unique_id=302246570 instance=ExtResource("5_r8nd6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.103, 1)
@@ -78,7 +78,28 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.103, 1)
 [node name="ceiling_corridor2" parent="Gameplay/Celiing" unique_id=1679015683 instance=ExtResource("5_r8nd6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.102, -1.004)
 
+[node name="ceiling_corridor4" parent="Gameplay/Celiing" unique_id=1350393811 instance=ExtResource("5_r8nd6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.106, 1)
+
+[node name="ceiling_corridor5" parent="Gameplay/Celiing" unique_id=895767626 instance=ExtResource("5_r8nd6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45797592, 2.3841858e-07, 1.5752399)
+
 [node name="Decoration" type="Node3D" parent="Gameplay" unique_id=2137156719]
+
+[node name="crate_case2" parent="Gameplay/Decoration" unique_id=1922928814 instance=ExtResource("7_3612y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4480473, 0, 1.4891689)
+
+[node name="Console" parent="Gameplay/Decoration" unique_id=2042607872 instance=ExtResource("8_hoyb0")]
+transform = Transform3D(-0.0036451966, -0.0020163322, 1.9999957, 0.0035530692, 1.9999958, 0.0020228191, -1.9999936, 0.0035567544, -0.0036416007, -1.2246625, 0.31770492, 0.117931604)
+
+[node name="crate_case3" parent="Gameplay/Decoration" unique_id=1336462355 instance=ExtResource("7_3612y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4468683, 0.62128204, 1.4913764)
+
+[node name="crate_case4" parent="Gameplay/Decoration" unique_id=1728199033 instance=ExtResource("7_3612y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4656281, 0, 0.8539986)
+
+[node name="barrel2" parent="Gameplay/Decoration" unique_id=1772861851 instance=ExtResource("9_lcf73")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3804122, 0, -1.5385544)
 
 [node name="CharacterBody3D" type="CharacterBody3D" parent="Gameplay" unique_id=323409026]
 script = ExtResource("6_r8nd6")
@@ -132,5 +153,5 @@ grow_vertical = 2
 stream = ExtResource("4_bo8mt")
 expand = true
 
-[node name="light_red2" parent="." unique_id=629960909 instance=ExtResource("6_i7s38")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3213668, 2.1218581, -1.9039999)
+[node name="light_red2" parent="." unique_id=730310218 instance=ExtResource("6_i7s38")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.0069867373, 2.0110588, 1.9631321)

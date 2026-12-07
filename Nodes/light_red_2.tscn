@@ -20,18 +20,15 @@ data = PackedVector3Array(-0.12, 1.89, 0.03, 0.12, 2.1499999, 0.03, 0.12, 1.89, 
 [node name="light_red" parent="." index="0" unique_id=280196747]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 
-[node name="SpotLight3D" type="SpotLight3D" parent="light_red" index="0" unique_id=122024719]
+[node name="SpotLight3D" type="OmniLight3D" parent="light_red" index="0" unique_id=364506582]
 transform = Transform3D(1, 0, 0, 0, -0.9994161, 0.034166023, 0, -0.034166023, -0.9994161, 0, 2.032608, 0.19199735)
 light_color = Color(0.8359375, 0.2102905, 0.2102905, 1)
 light_energy = 4.137
 light_size = 0.248
 shadow_enabled = true
-spot_range = 23.861
-spot_attenuation = -1.69
-spot_angle = 32.7
-spot_angle_attenuation = 1.035265
+shadow_normal_bias = 1.256
 script = ExtResource("2_2hitl")
-intensidad_maxima = 4.0
+intensidad_maxima = 2.0
 
 [node name="Bulbo" type="MeshInstance3D" parent="light_red" index="1" unique_id=851832078]
 transform = Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 0.14, 0, 2.0532813, 0.09544277)
