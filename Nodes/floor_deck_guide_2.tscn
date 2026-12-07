@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://blwugxdyao5mj"]
+
+[ext_resource type="PackedScene" uid="uid://bcy1xbp2ikd4l" path="res://Assets/glb/floor_deck_guide.glb" id="1_3bkjy"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ujicu"]
+data = PackedVector3Array(-1, 0, 1, 0, 0, 0, 0, 0, 1, -1, 0, 1, -1, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, -1, 0, 0, -1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, -1, 1, 0, 0, 0, 0, 0, 0, 0, -1, 1, 0, -1)
+
+[node name="floor_deck_guide2" unique_id=724682269 instance=ExtResource("1_3bkjy")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="1" unique_id=1145306222]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=446348326]
+shape = SubResource("ConcavePolygonShape3D_ujicu")
