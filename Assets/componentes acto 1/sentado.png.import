@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://35wurvew1pye"
-path="res://.godot/imported/owo.png-5f84a780145c950cdb47c61d6081ef40.ctex"
+uid="uid://b3hb3pl2xirrn"
+path="res://.godot/imported/sentado.png-0b6b5cd471db3adb65ff09a1c751c3f9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://owo.png"
-dest_files=["res://.godot/imported/owo.png-5f84a780145c950cdb47c61d6081ef40.ctex"]
+source_file="res://Assets/componentes acto 1/sentado.png"
+dest_files=["res://.godot/imported/sentado.png-0b6b5cd471db3adb65ff09a1c751c3f9.ctex"]
 
 [params]
 
