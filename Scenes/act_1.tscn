@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://dadkicm5wgg8e"]
+
+[ext_resource type="Texture2D" uid="uid://35wurvew1pye" path="res://Assets/componentes acto 1/owo.png" id="1_0dd3g"]
+[ext_resource type="Texture2D" uid="uid://b3hb3pl2xirrn" path="res://Assets/componentes acto 1/sentado.png" id="2_xuyoy"]
+[ext_resource type="Script" uid="uid://djn7jeiigo751" path="res://Scenes/respiración.gd" id="3_ok2bk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0mymv"]
+size = Vector2(22, 57)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8cxyx"]
+size = Vector2(128, 33)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_658jc"]
+size = Vector2(20, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xuxf8"]
+size = Vector2(96.25, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jfhai"]
+size = Vector2(14, 13)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_0mymv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mdm5c"]
+size = Vector2(6, 138)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i4kjx"]
+size = Vector2(244, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0c1ut"]
+size = Vector2(36, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ok2bk"]
+atlas = ExtResource("2_xuyoy")
+region = Rect2(0, 0, 627, 627)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r1mmg"]
+atlas = ExtResource("2_xuyoy")
+region = Rect2(627, 0, 627, 627)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8fhs"]
+atlas = ExtResource("2_xuyoy")
+region = Rect2(0, 627, 627, 627)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7wa5t"]
+atlas = ExtResource("2_xuyoy")
+region = Rect2(627, 627, 627, 627)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8cxyx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ok2bk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r1mmg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l8fhs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7wa5t")
+}],
+"loop": 1,
+"name": &"sentado",
+"speed": 3.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ok2bk"]
+size = Vector2(11, 6)
+
+[node name="Act_1" type="Node2D" unique_id=1449987877]
+
+[node name="Owo" type="Sprite2D" parent="." unique_id=1656255980]
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("1_0dd3g")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2016888035]
+zoom = Vector2(4.5, 4.5)
+
+[node name="obstaculos" type="StaticBody2D" parent="." unique_id=1861612602]
+
+[node name="colision_sofá" type="CollisionShape2D" parent="obstaculos" unique_id=387143663]
+position = Vector2(68, 10.5)
+shape = SubResource("RectangleShape2D_0mymv")
+
+[node name="colisión_sofá2" type="CollisionShape2D" parent="obstaculos" unique_id=820031673]
+position = Vector2(-67, 10)
+shape = SubResource("RectangleShape2D_0mymv")
+
+[node name="colision_bibliotecas" type="CollisionShape2D" parent="obstaculos" unique_id=604425067]
+position = Vector2(0, -49.5)
+shape = SubResource("RectangleShape2D_8cxyx")
+
+[node name="solisión_mesita" type="CollisionShape2D" parent="obstaculos" unique_id=1528350171]
+position = Vector2(-112, -24)
+shape = SubResource("RectangleShape2D_658jc")
+
+[node name="solisión_mesita2" type="CollisionShape2D" parent="obstaculos" unique_id=705414639]
+position = Vector2(112, 25)
+shape = SubResource("RectangleShape2D_658jc")
+
+[node name="colisión_mesa" type="CollisionShape2D" parent="obstaculos" unique_id=149342683]
+position = Vector2(-79.75, 69)
+shape = SubResource("RectangleShape2D_xuxf8")
+
+[node name="colisión_mesa2" type="CollisionShape2D" parent="obstaculos" unique_id=514438328]
+position = Vector2(79.875, 69)
+shape = SubResource("RectangleShape2D_xuxf8")
+
+[node name="planta" type="CollisionShape2D" parent="obstaculos" unique_id=1537689432]
+position = Vector2(112, -46.5)
+shape = SubResource("RectangleShape2D_jfhai")
+
+[node name="Paredes_1" type="CollisionShape2D" parent="obstaculos" unique_id=655211054]
+shape = SubResource("SegmentShape2D_0mymv")
+
+[node name="Paredes_2" type="CollisionShape2D" parent="obstaculos" unique_id=2045151847]
+position = Vector2(-125, -3)
+shape = SubResource("RectangleShape2D_mdm5c")
+
+[node name="Paredes_3" type="CollisionShape2D" parent="obstaculos" unique_id=551610465]
+position = Vector2(124, -2)
+shape = SubResource("RectangleShape2D_mdm5c")
+
+[node name="Paredes_4" type="CollisionShape2D" parent="obstaculos" unique_id=988982029]
+position = Vector2(0, -69)
+shape = SubResource("RectangleShape2D_i4kjx")
+
+[node name="mesadeverdad" type="CollisionShape2D" parent="obstaculos" unique_id=1803017636]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_0c1ut")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1686649453]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=385837646]
+texture_filter = 1
+position = Vector2(-61, 6.0000005)
+scale = Vector2(0.06, 0.06)
+sprite_frames = SubResource("SpriteFrames_8cxyx")
+animation = &"sentado"
+script = ExtResource("3_ok2bk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=319106025]
+position = Vector2(-59, 15)
+shape = SubResource("RectangleShape2D_ok2bk")
