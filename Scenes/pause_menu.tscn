@@ -49,6 +49,16 @@ theme_override_font_sizes/font_size = 20
 text = "Continuar
 "
 
+[node name="Settings" type="Button" parent="VBoxContainer" unique_id=564930470]
+custom_minimum_size = Vector2(350, 45)
+custom_maximum_size = Vector2(500, 50)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("3_1och7")
+theme_override_font_sizes/font_size = 20
+text = "Configuracion"
+
 [node name="Exit" type="Button" parent="VBoxContainer" unique_id=771926489]
 custom_minimum_size = Vector2(350, 45)
 custom_maximum_size = Vector2(400, 50)
@@ -60,16 +70,6 @@ theme_override_font_sizes/font_size = 20
 text = "Salir
 
 "
-
-[node name="Settings" type="Button" parent="VBoxContainer" unique_id=564930470]
-custom_minimum_size = Vector2(350, 45)
-custom_maximum_size = Vector2(500, 50)
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("3_1och7")
-theme_override_font_sizes/font_size = 20
-text = "Configuracion"
 
 [node name="Label" type="Label" parent="." unique_id=1761410976]
 anchors_preset = 1

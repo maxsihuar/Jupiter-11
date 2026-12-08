@@ -2,14 +2,24 @@ extends CanvasLayer
 
 @onready var label_escena: Label = $LabelAct
 
+@onready var button_exit : Button = $VBoxContainer/Exit
+@onready var button_reanudar : Button = $VBoxContainer/Continue	
+
 func _ready() -> void:
 	# Asegura que el menú empiece oculto y funcione estando pausado
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
 
+	button_reanudar.pressed.connect(_on_boton_reanudar_pressed)
+	button_exit.pressed.connect(_on_boton_exit_pressed)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"): # Tecla Escape por defecto
 		alternar_pausa()
+
+func _on_boton_exit_pressed() -> void:
+	get_tree().quit()
 
 func alternar_pausa() -> void:
 	var nuevo_estado = not get_tree().paused

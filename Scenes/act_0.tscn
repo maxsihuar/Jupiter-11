@@ -13,9 +13,15 @@
 [ext_resource type="PackedScene" uid="uid://dnndo6xtcoq5b" path="res://Nodes/Act0/crate_case_2.tscn" id="7_3612y"]
 [ext_resource type="PackedScene" uid="uid://oqnf08vo0tsc" path="res://Nodes/Act0/console.tscn" id="8_hoyb0"]
 [ext_resource type="PackedScene" uid="uid://w40201w20cqc" path="res://Nodes/Act0/barrel_2.tscn" id="9_lcf73"]
+[ext_resource type="Script" uid="uid://chwtue5002ade" path="res://Scripts/SanityBar.gd" id="10_lnjkx"]
 [ext_resource type="PackedScene" uid="uid://ccyveydas46jy" path="res://Assets/3dModels/Astronauta/Astroaunt.glb" id="11_3612y"]
 [ext_resource type="Shader" uid="uid://w66scacwcn84" path="res://Shaders/act_0.gdshader" id="12_lcf73"]
 [ext_resource type="Texture2D" uid="uid://dh6eos357o40c" path="res://Assets/Casco/Visor_1.jpeg" id="13_lcf73"]
+[ext_resource type="Shader" uid="uid://v5ab5rleijju" path="res://Shaders/Bar.gdshader" id="14_f2opd"]
+[ext_resource type="Texture2D" uid="uid://gp2ssm4vb7m1" path="res://Assets/UI/brainBar/SanityContainer.png" id="15_lnjkx"]
+[ext_resource type="Texture2D" uid="uid://by34hnfckv60n" path="res://Assets/UI/brainBar/SanityBar.png" id="16_dv6tv"]
+[ext_resource type="Shader" uid="uid://cbem0uhpf1drj" path="res://Shaders/Sanity.gdshader" id="17_4ub42"]
+[ext_resource type="Script" uid="uid://dsfdru0dn4acr" path="res://Scripts/DialogAct0.gd" id="22_2oc7e"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yqf6t"]
 height = 1.652832
@@ -33,8 +39,23 @@ shader_parameter/resolucion_vertical = 300.00000854999996
 shader_parameter/niveles_color = 30.000001235
 shader_parameter/intensidad_vineta = 0.30000001425
 
-[node name="Act 0" type="Node3D" unique_id=573911354]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f2opd"]
+shader = ExtResource("14_f2opd")
+shader_parameter/pixel_resolution = 360.0
+shader_parameter/glass_opacity = 0.96500004257762
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lhle6"]
+shader = ExtResource("17_4ub42")
+shader_parameter/pixel_resolution = 160.0
+shader_parameter/velocidad_estatica = 35.0
+shader_parameter/intensidad_lineas = 0.750000035625
+shader_parameter/tinte_alucinacion = Color(1, 0.35, 0.3, 1)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_2oc7e"]
+
+[node name="Act 0" type="Node3D" unique_id=573911354 node_paths=PackedStringArray("sanity_bar")]
 script = ExtResource("1_btncc")
+sanity_bar = NodePath("Gameplay/CharacterBody3D/Sanity_bar")
 
 [node name="Gameplay" type="Node3D" parent="." unique_id=1755960750]
 
@@ -152,14 +173,51 @@ material = SubResource("ShaderMaterial_yqf6t")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -158.0
-offset_top = -120.0
-offset_right = 150.0
-offset_bottom = 108.0
+offset_left = -147.0
+offset_top = -116.0
+offset_right = 161.0
+offset_bottom = 112.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("13_lcf73")
 expand_mode = 1
+
+[node name="Bar" type="TextureProgressBar" parent="Gameplay/CharacterBody3D/CameraPivot/CanvasLayer" unique_id=130411693]
+modulate = Color(0.9490196, 0.40784314, 0.27450982, 0.7058824)
+self_modulate = Color(1, 1, 1, 0.78431374)
+texture_filter = 1
+material = SubResource("ShaderMaterial_f2opd")
+offset_left = 33.0
+offset_top = -44.0
+offset_right = 704.0
+offset_bottom = 637.0
+scale = Vector2(0.5, 0.5)
+value = 100.0
+fill_mode = 4
+radial_initial_angle = 257.7
+radial_fill_degrees = 155.3
+radial_center_offset = Vector2(100, 40)
+texture_over = ExtResource("15_lnjkx")
+texture_progress = ExtResource("16_dv6tv")
+texture_progress_offset = Vector2(-45, 0)
+
+[node name="Sanity" type="TextureRect" parent="Gameplay/CharacterBody3D/CameraPivot/CanvasLayer" unique_id=1997605484]
+material = SubResource("ShaderMaterial_lhle6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("PlaceholderTexture2D_2oc7e")
+
+[node name="Sanity_bar" type="Node" parent="Gameplay/CharacterBody3D" unique_id=202496163 node_paths=PackedStringArray("barra_visual", "textura_alucinacion")]
+script = ExtResource("10_lnjkx")
+velocidad_subida = 2.0
+barra_visual = NodePath("../CameraPivot/CanvasLayer/Bar")
+textura_alucinacion = NodePath("../CameraPivot/CanvasLayer/Sanity")
+opacidad_maxima = 0.8
+metadata/_custom_type_script = "uid://chwtue5002ade"
 
 [node name="CanvaAct0" type="CanvasLayer" parent="." unique_id=1051048221]
 
@@ -196,5 +254,8 @@ grow_horizontal = 2
 grow_vertical = 2
 stream = ExtResource("4_bo8mt")
 expand = true
+
+[node name="DialogSystem" type="Node" parent="." unique_id=1041923709]
+script = ExtResource("22_2oc7e")
 
 [editable path="Gameplay/CharacterBody3D/Astronaut"]
