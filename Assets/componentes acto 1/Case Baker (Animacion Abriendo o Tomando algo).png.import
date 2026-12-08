@@ -1,0 +1,50 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+<<<<<<<< HEAD:Assets/3dModels/Astronauta/Astroaunt_Image_0.png.import
+uid="uid://2ge5xn317jct"
+path.s3tc="res://.godot/imported/Astroaunt_Image_0.png-0cc62a58f0b0bc84f98fd28bcd978229.s3tc.ctex"
+========
+uid="uid://b8rjqhsnhhanf"
+path="res://.godot/imported/Case Baker (Animacion Abriendo o Tomando algo).png-69c7c5a506a43756f56c141a8ffb89ff.ctex"
+>>>>>>>> 40e9880 (feat: escena 1):Assets/componentes acto 1/Case Baker (Animacion Abriendo o Tomando algo).png.import
+metadata={
+"vram_texture": false
+}
+
+[deps]
+
+<<<<<<<< HEAD:Assets/3dModels/Astronauta/Astroaunt_Image_0.png.import
+source_file="res://Assets/3dModels/Astronauta/Astroaunt_Image_0.png"
+dest_files=["res://.godot/imported/Astroaunt_Image_0.png-0cc62a58f0b0bc84f98fd28bcd978229.s3tc.ctex"]
+========
+source_file="res://Assets/componentes acto 1/Case Baker (Animacion Abriendo o Tomando algo).png"
+dest_files=["res://.godot/imported/Case Baker (Animacion Abriendo o Tomando algo).png-69c7c5a506a43756f56c141a8ffb89ff.ctex"]
+>>>>>>>> 40e9880 (feat: escena 1):Assets/componentes acto 1/Case Baker (Animacion Abriendo o Tomando algo).png.import
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=false
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/channel_remap/red=0
+process/channel_remap/green=1
+process/channel_remap/blue=2
+process/channel_remap/alpha=3
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1
