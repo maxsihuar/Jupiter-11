@@ -2,22 +2,36 @@
 
 [ext_resource type="Script" uid="uid://4iecqd5djc32" path="res://Scripts/Act0.gd" id="1_btncc"]
 [ext_resource type="FontFile" uid="uid://c3q76bt0pvfq5" path="res://Assets/Fonts/Crimson Horror One.ttf" id="2_0h1pj"]
-[ext_resource type="PackedScene" uid="uid://chp24b8dnx3xy" path="res://Nodes/floor_deck_2.tscn" id="2_5h5xg"]
+[ext_resource type="PackedScene" uid="uid://chp24b8dnx3xy" path="res://Nodes/Act0/floor_deck_2.tscn" id="2_5h5xg"]
 [ext_resource type="AudioStream" uid="uid://c7kxmww13x7yr" path="res://Audio/Act0_audio.ogg" id="2_rehxw"]
 [ext_resource type="VideoStream" uid="uid://qlkxxwbdj8bx" path="res://Cinematics/Acto0.ogv" id="4_bo8mt"]
-[ext_resource type="PackedScene" uid="uid://dhqbvwphod1uk" path="res://Nodes/wall_corridor_porthole_2.tscn" id="4_ysnuj"]
-[ext_resource type="PackedScene" uid="uid://b07ylnx131odq" path="res://Nodes/ceiling_corridor_2.tscn" id="5_r8nd6"]
-[ext_resource type="PackedScene" uid="uid://dic8yn5l27oge" path="res://Nodes/light_red_2.tscn" id="6_i7s38"]
-[ext_resource type="PackedScene" uid="uid://dka7b0jtykmgl" path="res://Nodes/wall_corridor_2.tscn" id="6_pfk3s"]
+[ext_resource type="PackedScene" uid="uid://dhqbvwphod1uk" path="res://Nodes/Act0/wall_corridor_porthole_2.tscn" id="4_ysnuj"]
+[ext_resource type="PackedScene" uid="uid://b07ylnx131odq" path="res://Nodes/Act0/ceiling_corridor_2.tscn" id="5_r8nd6"]
+[ext_resource type="PackedScene" uid="uid://dic8yn5l27oge" path="res://Nodes/Act0/light_red_2.tscn" id="6_i7s38"]
+[ext_resource type="PackedScene" uid="uid://dka7b0jtykmgl" path="res://Nodes/Act0/wall_corridor_2.tscn" id="6_pfk3s"]
 [ext_resource type="Script" uid="uid://csxyxuta4ih8h" path="res://Scripts/CharacterController3D.gd" id="6_r8nd6"]
-[ext_resource type="PackedScene" uid="uid://dnndo6xtcoq5b" path="res://Nodes/crate_case_2.tscn" id="7_3612y"]
-[ext_resource type="PackedScene" uid="uid://2g7hisl1lwpf" path="res://Assets/3dModels/Astroaunt.glb" id="7_i7s38"]
-[ext_resource type="PackedScene" uid="uid://oqnf08vo0tsc" path="res://Nodes/console.tscn" id="8_hoyb0"]
-[ext_resource type="PackedScene" uid="uid://w40201w20cqc" path="res://Nodes/barrel_2.tscn" id="9_lcf73"]
+[ext_resource type="PackedScene" uid="uid://dnndo6xtcoq5b" path="res://Nodes/Act0/crate_case_2.tscn" id="7_3612y"]
+[ext_resource type="PackedScene" uid="uid://oqnf08vo0tsc" path="res://Nodes/Act0/console.tscn" id="8_hoyb0"]
+[ext_resource type="PackedScene" uid="uid://w40201w20cqc" path="res://Nodes/Act0/barrel_2.tscn" id="9_lcf73"]
+[ext_resource type="PackedScene" uid="uid://ccyveydas46jy" path="res://Assets/3dModels/Astronauta/Astroaunt.glb" id="11_3612y"]
+[ext_resource type="Shader" uid="uid://w66scacwcn84" path="res://Shaders/act_0.gdshader" id="12_lcf73"]
+[ext_resource type="Texture2D" uid="uid://dh6eos357o40c" path="res://Assets/Casco/Visor_1.jpeg" id="13_lcf73"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yqf6t"]
-radius = 0.23144531
 height = 1.652832
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yqf6t"]
+shader = ExtResource("12_lcf73")
+shader_parameter/umbral = 0.15
+shader_parameter/suavizado = 0.08
+shader_parameter/despill = 1.0
+shader_parameter/luz_minima_casco = Color(0.5372549, 0.2784314, 0.22745098, 0.6509804)
+shader_parameter/sensibilidad_luz = 2.1600001026
+shader_parameter/brillo_base = 1.426000067735
+shader_parameter/sombra_bordes_casco = 0.2730000129675
+shader_parameter/resolucion_vertical = 300.00000854999996
+shader_parameter/niveles_color = 30.000001235
+shader_parameter/intensidad_vineta = 0.30000001425
 
 [node name="Act 0" type="Node3D" unique_id=573911354]
 script = ExtResource("1_btncc")
@@ -82,7 +96,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.102, -1.004)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.106, 1)
 
 [node name="ceiling_corridor5" parent="Gameplay/Celiing" unique_id=895767626 instance=ExtResource("5_r8nd6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45797592, 2.3841858e-07, 1.5752399)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.1, -1)
 
 [node name="Decoration" type="Node3D" parent="Gameplay" unique_id=2137156719]
 
@@ -101,21 +115,51 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4656281, 0, 0.8539986)
 [node name="barrel2" parent="Gameplay/Decoration" unique_id=1772861851 instance=ExtResource("9_lcf73")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3804122, 0, -1.5385544)
 
+[node name="light_red2" parent="Gameplay/Decoration" unique_id=730310218 instance=ExtResource("6_i7s38")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.0069867373, 2.0110588, 1.9631321)
+
 [node name="CharacterBody3D" type="CharacterBody3D" parent="Gameplay" unique_id=323409026]
 script = ExtResource("6_r8nd6")
+limite_mirar_abajo = 75.0
 
-[node name="Astroaunt" parent="Gameplay/CharacterBody3D" unique_id=1977667033 instance=ExtResource("7_i7s38")]
+[node name="Astronaut" parent="Gameplay/CharacterBody3D" unique_id=804847912 instance=ExtResource("11_3612y")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 
+[node name="Head" parent="Gameplay/CharacterBody3D/Astronaut/Armature/Skeleton3D" parent_id_path=PackedInt32Array(804847912, 786554087) index="1" unique_id=1761798326]
+layers = 2
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Gameplay/CharacterBody3D/Astronaut/Armature/Skeleton3D" parent_id_path=PackedInt32Array(804847912, 786554087) index="2" unique_id=785061864]
+transform = Transform3D(1, 0, 0, 0, 1.4976896e-08, 0.9999997, 0, -0.9999998, 1.4976896e-08, -0.42853555, -2.3550181, -79.00351)
+bone_name = "mixamorig_Head"
+bone_idx = 27
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Gameplay/CharacterBody3D" unique_id=285081763]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006042719, 0.708648, 0.0008493662)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006, 0.72779983, 0)
 shape = SubResource("CapsuleShape3D_yqf6t")
 
 [node name="CameraPivot" type="Node3D" parent="Gameplay/CharacterBody3D" unique_id=1512148664]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2893994, 0.2827325)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.305152, 0.23300076)
 
 [node name="Camera3D" type="Camera3D" parent="Gameplay/CharacterBody3D/CameraPivot" unique_id=277824362]
-transform = Transform3D(-1, 8.742278e-08, -7.642742e-15, 8.742278e-08, 1, -8.742278e-08, 0, -8.742278e-08, -1, 0, -0.036507487, -0.055986524)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7851504e-10, 0, -0.010049045)
+cull_mask = 1048573
+near = 0.01
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Gameplay/CharacterBody3D/CameraPivot" unique_id=776308951]
+
+[node name="TextureRect" type="TextureRect" parent="Gameplay/CharacterBody3D/CameraPivot/CanvasLayer" unique_id=2109669202]
+material = SubResource("ShaderMaterial_yqf6t")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -158.0
+offset_top = -120.0
+offset_right = 150.0
+offset_bottom = 108.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("13_lcf73")
+expand_mode = 1
 
 [node name="CanvaAct0" type="CanvasLayer" parent="." unique_id=1051048221]
 
@@ -153,5 +197,4 @@ grow_vertical = 2
 stream = ExtResource("4_bo8mt")
 expand = true
 
-[node name="light_red2" parent="." unique_id=730310218 instance=ExtResource("6_i7s38")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.0069867373, 2.0110588, 1.9631321)
+[editable path="Gameplay/CharacterBody3D/Astronaut"]

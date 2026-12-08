@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://2g7hisl1lwpf"
-path="res://.godot/imported/Astroaunt.glb-ad3d969af8d1b706c4c51cfc028c4824.scn"
+uid="uid://ccyveydas46jy"
+path="res://.godot/imported/Astroaunt.glb-0e33b16a3a4a5da8d2214f32afa8d82d.scn"
 
 [deps]
 
-source_file="res://Assets/3dModels/Astroaunt.glb"
-dest_files=["res://.godot/imported/Astroaunt.glb-ad3d969af8d1b706c4c51cfc028c4824.scn"]
+source_file="res://Assets/3dModels/Astronauta/Astroaunt.glb"
+dest_files=["res://.godot/imported/Astroaunt.glb-0e33b16a3a4a5da8d2214f32afa8d82d.scn"]
 
 [params]
 

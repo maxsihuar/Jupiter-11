@@ -7,7 +7,7 @@ extends Node3D
 @onready var audio: AudioStreamPlayer = $CanvaAct0/AudioStreamPlayer
 
 @export var marge_audio: float = 1.4
-
+@export_multiline var texto_pausa: String = "ACTO 0\nCabina de control"
 @export var help: String = "[center][shake rate=45.0 level=30 connected=0]Help[/shake][/center]"
 @export var text_rest: String = "[center][shake rate=45.0 level=30 connected=0]The kies are Chasing me[/shake][/center]"
 

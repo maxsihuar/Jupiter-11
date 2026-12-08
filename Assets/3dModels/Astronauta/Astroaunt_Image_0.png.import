@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2rloxos1bcdx"
-path.s3tc="res://.godot/imported/Astroaunt_texture_pbr_20250901.png-e8c7037cbdc5d1b852d1c86335b08a48.s3tc.ctex"
+uid="uid://2ge5xn317jct"
+path.s3tc="res://.godot/imported/Astroaunt_Image_0.png-0cc62a58f0b0bc84f98fd28bcd978229.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -14,8 +14,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://Assets/3dModels/Astroaunt_texture_pbr_20250901.png"
-dest_files=["res://.godot/imported/Astroaunt_texture_pbr_20250901.png-e8c7037cbdc5d1b852d1c86335b08a48.s3tc.ctex"]
+source_file="res://Assets/3dModels/Astronauta/Astroaunt_Image_0.png"
+dest_files=["res://.godot/imported/Astroaunt_Image_0.png-0cc62a58f0b0bc84f98fd28bcd978229.s3tc.ctex"]
 
 [params]
 

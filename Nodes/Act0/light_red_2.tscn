@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bihguv82uejoj" path="res://Assets/glb/light_red.glb" id="1_7p12x"]
 [ext_resource type="Script" uid="uid://cqoy67d5nf0v5" path="res://Scripts/RedLights.gd" id="2_2hitl"]
+[ext_resource type="AudioStream" uid="uid://dgmfay6ynor43" path="res://Audio/SoundEffecAct0/alert_beeps.wav" id="3_iuefd"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_soael"]
 albedo_color = Color(0.4, 0, 0, 1)
@@ -17,7 +18,7 @@ data = PackedVector3Array(-0.12, 1.89, 0.03, 0.12, 2.1499999, 0.03, 0.12, 1.89, 
 
 [node name="light_red2" unique_id=629960909 instance=ExtResource("1_7p12x")]
 
-[node name="light_red" parent="." index="0" unique_id=280196747]
+[node name="light_red" parent="." index="0" unique_id=1941725274]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 
 [node name="SpotLight3D" type="OmniLight3D" parent="light_red" index="0" unique_id=364506582]
@@ -33,6 +34,15 @@ intensidad_maxima = 2.0
 [node name="Bulbo" type="MeshInstance3D" parent="light_red" index="1" unique_id=851832078]
 transform = Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 0.14, 0, 2.0532813, 0.09544277)
 mesh = SubResource("SphereMesh_yqf6t")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="light_red" index="2" unique_id=2069564800]
+stream = ExtResource("3_iuefd")
+attenuation_model = 1
+volume_db = -33.684
+max_db = -3.434
+pitch_scale = 0.5
+autoplay = true
+max_distance = 3.5
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." index="1" unique_id=957757221]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
