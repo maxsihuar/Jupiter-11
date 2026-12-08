@@ -2,26 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-<<<<<<<< HEAD:Assets/Casco/Visor_1.jpeg.import
 uid="uid://dh6eos357o40c"
 path="res://.godot/imported/Visor_1.jpeg-002c1a92adcd4b29b8bbe1fbcee8a2fd.ctex"
-========
-uid="uid://cdo6qwlkqm8j8"
-path="res://.godot/imported/Case Baker (Sentado Animacion).png-719b09a1a8fb8cc0dcb7f8848a58f76d.ctex"
->>>>>>>> 40e9880 (feat: escena 1):Assets/componentes acto 1/Case Baker (Sentado Animacion).png.import
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-<<<<<<<< HEAD:Assets/Casco/Visor_1.jpeg.import
 source_file="res://Assets/Casco/Visor_1.jpeg"
 dest_files=["res://.godot/imported/Visor_1.jpeg-002c1a92adcd4b29b8bbe1fbcee8a2fd.ctex"]
-========
-source_file="res://Assets/componentes acto 1/Case Baker (Sentado Animacion).png"
-dest_files=["res://.godot/imported/Case Baker (Sentado Animacion).png-719b09a1a8fb8cc0dcb7f8848a58f76d.ctex"]
->>>>>>>> 40e9880 (feat: escena 1):Assets/componentes acto 1/Case Baker (Sentado Animacion).png.import
 
 [params]
 

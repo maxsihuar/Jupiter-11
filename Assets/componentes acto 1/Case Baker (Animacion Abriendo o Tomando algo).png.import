@@ -2,26 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-<<<<<<<< HEAD:Assets/3dModels/Astronauta/Astroaunt_Image_0.png.import
-uid="uid://2ge5xn317jct"
-path.s3tc="res://.godot/imported/Astroaunt_Image_0.png-0cc62a58f0b0bc84f98fd28bcd978229.s3tc.ctex"
-========
-uid="uid://b8rjqhsnhhanf"
+uid="uid://cm8rpdi6pntcr"
 path="res://.godot/imported/Case Baker (Animacion Abriendo o Tomando algo).png-69c7c5a506a43756f56c141a8ffb89ff.ctex"
->>>>>>>> 40e9880 (feat: escena 1):Assets/componentes acto 1/Case Baker (Animacion Abriendo o Tomando algo).png.import
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-<<<<<<<< HEAD:Assets/3dModels/Astronauta/Astroaunt_Image_0.png.import
-source_file="res://Assets/3dModels/Astronauta/Astroaunt_Image_0.png"
-dest_files=["res://.godot/imported/Astroaunt_Image_0.png-0cc62a58f0b0bc84f98fd28bcd978229.s3tc.ctex"]
-========
 source_file="res://Assets/componentes acto 1/Case Baker (Animacion Abriendo o Tomando algo).png"
 dest_files=["res://.godot/imported/Case Baker (Animacion Abriendo o Tomando algo).png-69c7c5a506a43756f56c141a8ffb89ff.ctex"]
->>>>>>>> 40e9880 (feat: escena 1):Assets/componentes acto 1/Case Baker (Animacion Abriendo o Tomando algo).png.import
 
 [params]
 
