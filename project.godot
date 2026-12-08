@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 PauseMenu="*uid://cwon70xbjbeth"
+Transicion="*uid://dpu5sxdkj8q2k"
 
 [display]
 
