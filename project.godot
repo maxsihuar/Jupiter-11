@@ -21,6 +21,7 @@ PauseMenu="*uid://cwon70xbjbeth"
 SistemaDialogos="*uid://ep1w23kwq5x8"
 Transicion="*uid://dpu5sxdkj8q2k"
 
+
 [display]
 
 window/stretch/mode="canvas_items"
