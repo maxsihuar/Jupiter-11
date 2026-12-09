@@ -21,7 +21,6 @@ PauseMenu="*uid://cwon70xbjbeth"
 SistemaDialogos="*uid://ep1w23kwq5x8"
 Transicion="*uid://dpu5sxdkj8q2k"
 
-
 [display]
 
 window/stretch/mode="canvas_items"
@@ -88,4 +87,5 @@ mover_derecha={
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
