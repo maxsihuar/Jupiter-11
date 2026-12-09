@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dadkicm5wgg8e"]
 
 [ext_resource type="Texture2D" uid="uid://35wurvew1pye" path="res://Assets/componentes acto 1/owo.png" id="1_0dd3g"]
+[ext_resource type="Script" uid="uid://bda3wk7sfrib7" path="res://Scripts/Act_1.gd" id="1_7e63h"]
 [ext_resource type="Texture2D" uid="uid://b3hb3pl2xirrn" path="res://Assets/componentes acto 1/sentado.png" id="2_xuyoy"]
 [ext_resource type="Script" uid="uid://djn7jeiigo751" path="res://Scripts/respiración.gd" id="3_ok2bk"]
 [ext_resource type="Script" uid="uid://cbuvkrovwhnx4" path="res://prota.gd" id="4_7wa5t"]
@@ -463,6 +464,7 @@ animations = [{
 size = Vector2(10, 2)
 
 [node name="Act_1" type="Node2D" unique_id=1449987877]
+script = ExtResource("1_7e63h")
 
 [node name="Owo" type="Sprite2D" parent="." unique_id=1656255980]
 texture_filter = 1

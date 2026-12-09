@@ -6,18 +6,18 @@ extends Node3D
 @onready var act0Text: RichTextLabel = $CanvaAct0/TextCanva
 @onready var video: VideoStreamPlayer = $CanvaAct0/VideoStreamPlayer
 @onready var audio: AudioStreamPlayer = $CanvaAct0/AudioStreamPlayer
-
 @onready var dialogos_act0: DialogSystem = $DialogSystem
 
-# Arrastra aquí tu nodo Sanity_bar desde el Inspector
 @export var sanity_bar: Sanity_bar
-
 
 @export_group("Configuración Acto 0")
 @export var tiempo_juego_segundos: float = 120.0 # 2 minutos
-@export var velocidad_crisis_sanidad: float = 28.0 # Qué tan rápido sube al 100% en la crisis
+@export var velocidad_normal_sanidad: float = 0.0 # Subida durante los 2 min (0 = quieta)
+@export var velocidad_crisis_sanidad: float = 28.0 # Subida descontrolada al final
 @export var help: String = "[center][shake rate=45.0 level=30 connected=0]Help[/shake][/center]"
 @export var text_rest: String = "[center][shake rate=45.0 level=30 connected=0]The kies are Chasing me[/shake][/center]"
+
+@export var texto_pausa: String = "Acto 0:\nIntro"
 
 enum FaseActo0 { INTRO_TEXTO, JUGANDO, CRISIS_SANIDAD, VIDEO_FINAL, TERMINADO }
 var fase_actual: FaseActo0 = FaseActo0.INTRO_TEXTO
@@ -38,12 +38,12 @@ func _ready() -> void:
 	video.finished.connect(_on_video_finished)
 	
 	if sanity_bar:
+		sanity_bar.velocidad_subida = velocidad_normal_sanidad
 		sanity_bar.llego_al_maximo.connect(_on_sanidad_al_maximo)
 
 	begin_act()
 
 func _input(event: InputEvent) -> void:
-	# Permite saltar solo la intro inicial de texto con Espacio (ui_accept)
 	if fase_actual == FaseActo0.INTRO_TEXTO and event.is_action_pressed("ui_accept"):
 		saltar_intro()
 
@@ -95,7 +95,6 @@ func iniciar_fase_juego() -> void:
 		return
 	fase_actual = FaseActo0.JUGANDO
 
-	# Ocultamos el canvas del Acto 0 y activamos el juego
 	blackCanva.visible = false
 	act0Text.visible = false
 	canva_act0.visible = false
@@ -105,8 +104,9 @@ func iniciar_fase_juego() -> void:
 	if camara:
 		camara.make_current()
 
-	dialogos_act0.dialogo_Inicio()
-	dialogos_act0.dialogo_Tutorial()
+	# Encadena los diálogos sin pisarse (si tus funciones en DialogSystem tienen 'await SistemaDialogos.dialogo_terminado')
+	await dialogos_act0.dialogo_Inicio()
+	await dialogos_act0.dialogo_Tutorial()
 
 	# Esperamos los 2 minutos (120 segundos) de juego
 	await get_tree().create_timer(tiempo_juego_segundos, false).timeout
@@ -118,22 +118,19 @@ func iniciar_crisis_sanidad() -> void:
 	fase_actual = FaseActo0.CRISIS_SANIDAD
 
 	if sanity_bar:
-		# Dispara la subida descontrolada hasta llegar al 100%
+		if sanity_bar.valor_actual >= sanity_bar.valor_maximo:
+			sanity_bar.establecer(sanity_bar.valor_maximo * 0.65, false)
 		sanity_bar.velocidad_subida = velocidad_crisis_sanidad
 	else:
-		# Respaldo por si olvidaste conectar el nodo en el Inspector
 		_on_sanidad_al_maximo()
 
 func _on_sanidad_al_maximo() -> void:
-	# Solo dispara el video si ya pasamos los 2 minutos y estamos en crisis
 	if fase_actual != FaseActo0.CRISIS_SANIDAD:
 		return
 	fase_actual = FaseActo0.VIDEO_FINAL
 
-	# Pausamos el gameplay para que el jugador no muera ni se mueva durante el video
 	gameplay.process_mode = Node.PROCESS_MODE_DISABLED
 
-	# Preparamos el telón negro detrás del video para evitar parpadeos blancos
 	canva_act0.visible = true
 	blackCanva.visible = true
 	blackCanva.modulate.a = 1.0
@@ -142,13 +139,13 @@ func _on_sanidad_al_maximo() -> void:
 	video.visible = true
 	video.play()
 	await get_tree().process_frame
-	blackCanva.visible = false
+	blackCanva.visible = true
 
 func _on_video_finished() -> void:
+	if fase_actual == FaseActo0.TERMINADO:
+		return
 	fase_actual = FaseActo0.TERMINADO
 	video.visible = false
-	canva_act0.visible = false
+	canva_act0.visible = true
 	
-	# Aquí puedes cambiar al Acto 1 o reactivar el gameplay:
 	await Transicion.cambiar_escena("res://Scenes/act_1.tscn")
-

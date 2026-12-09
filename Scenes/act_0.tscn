@@ -53,9 +53,19 @@ shader_parameter/tinte_alucinacion = Color(1, 0.35, 0.3, 1)
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_2oc7e"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2oc7e"]
+shader = ExtResource("17_4ub42")
+shader_parameter/pixel_resolution = 300.0
+shader_parameter/velocidad_estatica = 20.0
+shader_parameter/intensidad_lineas = 0.50400002394
+shader_parameter/tinte_alucinacion = Color(0, 0, 0, 1)
+
 [node name="Act 0" type="Node3D" unique_id=573911354 node_paths=PackedStringArray("sanity_bar")]
 script = ExtResource("1_btncc")
 sanity_bar = NodePath("Gameplay/CharacterBody3D/Sanity_bar")
+tiempo_juego_segundos = 10.0
+velocidad_normal_sanidad = 0.3
+velocidad_crisis_sanidad = 20.0
 
 [node name="Gameplay" type="Node3D" parent="." unique_id=1755960750]
 
@@ -221,7 +231,17 @@ metadata/_custom_type_script = "uid://chwtue5002ade"
 
 [node name="CanvaAct0" type="CanvasLayer" parent="." unique_id=1051048221]
 
+[node name="ColorRect" type="ColorRect" parent="CanvaAct0" unique_id=1485677842]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
 [node name="BlackCanva" type="ColorRect" parent="CanvaAct0" unique_id=388230876]
+light_mask = 2
+material = SubResource("ShaderMaterial_2oc7e")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

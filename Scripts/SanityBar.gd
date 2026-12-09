@@ -7,14 +7,14 @@ signal llego_al_maximo
 signal estado_alucinacion_cambiado(activo: bool)
 
 @export var valor_maximo: float = 100.0
-@export var valor_inicial: float = 0.0 # Empieza en 0 para ir subiendo
-@export var velocidad_subida: float = 5.0 # Puntos que sube por segundo
+@export var valor_inicial: float = 0.0
+@export var velocidad_subida: float = 0.0 # Controlada por el Acto (0 = detenida)
 @export var barra_visual: TextureProgressBar
 @export var duracion_animacion: float = 0.25
 
 @export_group("Efectos de Alucinación")
 @export var textura_alucinacion: TextureRect
-@export_range(0.0, 0.99) var umbral_alucinacion: float = 0.70 # 70%
+@export_range(0.0, 0.99) var umbral_alucinacion: float = 0.70
 @export_range(0.0, 1.0) var opacidad_maxima: float = 0.65
 
 var valor_actual: float
@@ -35,6 +35,9 @@ func _ready() -> void:
 	_actualizar_alucinaciones()
 
 func _process(delta: float) -> void:
+	# Sube progresivamente cuando velocidad_subida > 0
+	if velocidad_subida != 0.0 and valor_actual < valor_maximo:
+		establecer(valor_actual + velocidad_subida * delta, false)
 
 	# Genera un pulso/parpadeo sutil en el visor mientras hay alucinaciones
 	if _alucinacion_activa and textura_alucinacion:
@@ -42,7 +45,6 @@ func _process(delta: float) -> void:
 		var pulso = sin(_tiempo) * 0.08 * _intensidad_base
 		textura_alucinacion.modulate.a = clamp(_intensidad_base + pulso, 0.0, 1.0)
 
-# Usa esta función para cambios bruscos (ej. un susto +15 o una medicina -20)
 func modificar(cantidad: float) -> void:
 	establecer(valor_actual + cantidad, true)
 
@@ -55,7 +57,6 @@ func establecer(nuevo_valor: float, animar: bool = true) -> void:
 			var tween = create_tween()
 			tween.tween_property(barra_visual, "value", valor_actual, duracion_animacion).set_trans(Tween.TRANS_SINE)
 		else:
-			# Actualización directa para movimiento continuo por frame
 			barra_visual.value = valor_actual
 	
 	_actualizar_alucinaciones()
@@ -72,7 +73,6 @@ func _actualizar_alucinaciones() -> void:
 	var porcentaje: float = valor_actual / valor_maximo
 	
 	if porcentaje >= umbral_alucinacion:
-		# Calcula el progreso desde el 70% (0.0) hasta el 100% (1.0)
 		var factor_gravedad: float = (porcentaje - umbral_alucinacion) / (1.0 - umbral_alucinacion)
 		_intensidad_base = clamp(factor_gravedad, 0.0, 1.0) * opacidad_maxima
 		
@@ -86,7 +86,6 @@ func _actualizar_alucinaciones() -> void:
 			_intensidad_base = 0.0
 			estado_alucinacion_cambiado.emit(false)
 			
-			# Desvanece suavemente la alucinación al bajar del 70%
 			var tween = create_tween()
 			tween.tween_property(textura_alucinacion, "modulate:a", 0.0, duracion_animacion)
 			tween.tween_callback(func(): textura_alucinacion.visible = false);
