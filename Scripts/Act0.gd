@@ -150,10 +150,5 @@ func _on_video_finished() -> void:
 	canva_act0.visible = false
 	
 	# Aquí puedes cambiar al Acto 1 o reactivar el gameplay:
-<<<<<<< Updated upstream
-
 	await Transicion.cambiar_escena("res://Scenes/act_1.tscn")
-=======
-	# get_tree().change_scene_to_file("res://escenas/act_1.tscn")
-	gameplay.process_mode = Node.PROCESS_MODE_INHERIT
->>>>>>> Stashed changes
+
